@@ -184,7 +184,6 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 6,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": -10.0,
@@ -207,6 +206,7 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_pParent": 6,
                     "m_Entity": 1,
                     "m_IsActive": true,
                     "m_IsUnique": true,

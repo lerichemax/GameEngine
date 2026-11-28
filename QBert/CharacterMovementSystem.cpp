@@ -90,7 +90,7 @@ void CharacterMovementSystem::Move(Entity entity)
 
 		pDisk->QbertEntity = entity;
 		pTransform->SetLocation(pDiskTransform->GetLocation());
-		pTransform->m_pParent = pDiskTransform;
+		pTransform->SetParent(pDiskTransform);
 
 		pMoveComp->CurrentQube = NULL_ENTITY;
 

@@ -157,7 +157,7 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	//Pyramid
 	auto pyramidPf = pPrefabManager->CreatePrefab();
 	auto pyramidObject = pyramidPf->CreateGameObject();
-	pyramidObject->GetTransform()->SetLocation(-100.f, 100.f);
+	pyramidObject->GetTransform()->SetLocation(-200.f, 100.f);
 	pyramidObject->AddComponent<PyramidComponent>();
 	pPrefabManager->SavePrefab(pyramidPf, "Pyramid");
 

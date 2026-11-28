@@ -39,11 +39,13 @@ public:
 
 	static glm::mat3x3 BuildTransformMatrix(glm::vec2 const& translation, glm::vec2 const& scale, float rotation);
 
-	PROPERTY(TransformComponent*, m_pParent);
+	TransformComponent* const GetParent() const;
+	void SetParent(TransformComponent* pParent);
 
 private:
 	PROPERTY(glm::mat3x3, m_WorldTransformMatrix);
 	PROPERTY(glm::mat3x3, m_LocalTransformMatrix);
+	PROPERTY(TransformComponent*, m_pParent);
 
 	bool m_bWasChanged;
 

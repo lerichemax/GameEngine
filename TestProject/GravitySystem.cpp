@@ -11,16 +11,16 @@ void GravitySystem::Update()
 	{
 		auto pTransform = m_pRegistry->GetComponent<TransformComponent>(entity);
 
-		if (!IS_VALID(pTransform->m_pParent))
+		if (!IS_VALID(pTransform->GetParent()))
 		{
 			continue;
 		}
 
 		auto pRotator = m_pRegistry->GetComponent<RotationComponent>(entity);
 
-		float distance = glm::distance(pTransform->GetLocation(), pTransform->m_pParent->GetLocation());
+		float distance = glm::distance(pTransform->GetLocation(), pTransform->GetParent()->GetLocation());
 
-		glm::vec2 loc = pTransform->m_pParent->GetLocation();
+		glm::vec2 loc = pTransform->GetParent()->GetLocation();
 
 		loc.x += std::cos(pRotator->Angle) * distance;
 		loc.y += std::sin(pRotator->Angle) * distance;
