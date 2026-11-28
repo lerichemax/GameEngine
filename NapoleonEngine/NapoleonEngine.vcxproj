@@ -138,7 +138,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)ECS\include;$(SolutionDir)3rdParty\SDL2_ttf\include;$(SolutionDir)3rdParty\SDL2_image\include;$(SolutionDir)3rdParty\glm;$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\include;$(SolutionDir)3rdParty\SDL2\include;$(SolutionDir)3rdParty\rapidjson;$(SolutionDir)3rdParty\imgui;$(SolutionDir)3rdParty\Opengl\x64\include;$(SolutionDir)3rdParty\Opengl\include;$(SolutionDir)3rdParty\lua\src</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)ECS\include;$(SolutionDir)3rdParty\SDL2_ttf\include;$(SolutionDir)3rdParty\SDL2_image\include;$(SolutionDir)3rdParty\glm;$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\include;$(SolutionDir)3rdParty\SDL2\include;$(SolutionDir)3rdParty\rapidjson;$(SolutionDir)3rdParty\imgui;$(SolutionDir)3rdParty\Opengl\x64\include;$(SolutionDir)3rdParty\Opengl\include;$(SolutionDir)3rdParty\lua\src;$(ProjectDir)Reflection\include</AdditionalIncludeDirectories>
       <PrecompiledHeaderFile>PCH.h</PrecompiledHeaderFile>
       <TreatWarningAsError>true</TreatWarningAsError>
       <DisableSpecificWarnings>4201; 4100</DisableSpecificWarnings>
@@ -280,12 +280,12 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClInclude Include="Event.h" />
     <ClInclude Include="Factories.h" />
     <ClInclude Include="MemberVars.h" />
-    <ClInclude Include="Reflection.h" />
+    <ClInclude Include="Reflection\include\Reflection.h" />
     <ClInclude Include="Debugger.h" />
-    <ClInclude Include="Deserializer.h" />
+    <ClInclude Include="Reflection\include\Deserializer.h" />
     <ClInclude Include="Helpers.h" />
     <ClInclude Include="JsonReaderWriter.h" />
-    <ClInclude Include="Serializer.h" />
+    <ClInclude Include="Reflection\include\Serializer.h" />
     <ClInclude Include="Shapes.h" />
     <ClInclude Include="Font.h" />
     <ClInclude Include="GameObject.h" />
@@ -301,9 +301,9 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClInclude Include="SoundEffect.h" />
     <ClInclude Include="Texture2D.h" />
     <ClInclude Include="Timer.h" />
-    <ClInclude Include="TypeHash.h" />
-    <ClInclude Include="TypeId.h" />
-    <ClInclude Include="VariableId.h" />
+    <ClInclude Include="Reflection\include\TypeHash.h" />
+    <ClInclude Include="Reflection\include\TypeId.h" />
+    <ClInclude Include="Reflection\include\VariableId.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\3rdParty\imgui\backends\imgui_impl_opengl2.cpp">
@@ -353,7 +353,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClCompile Include="AnimationSystem.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Debugger.cpp" />
-    <ClCompile Include="Deserializer.cpp" />
+    <ClCompile Include="Reflection\src\Deserializer.cpp" />
     <ClCompile Include="ECS\src\AudioComponent.cpp" />
     <ClCompile Include="ECS\src\AudioSystem.cpp" />
     <ClCompile Include="ECS\src\ButtonComponent.cpp" />
@@ -378,9 +378,9 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="SerializationMap.cpp" />
-    <ClCompile Include="SerializationMap.h" />
-    <ClCompile Include="Serializer.cpp" />
+    <ClCompile Include="Reflection\src\SerializationMap.cpp" />
+    <ClCompile Include="Reflection\include\SerializationMap.h" />
+    <ClCompile Include="Reflection\src\Serializer.cpp" />
     <ClCompile Include="Shapes.cpp" />
     <ClCompile Include="Font.cpp" />
     <ClCompile Include="GameObject.cpp" />
@@ -402,8 +402,8 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <None Include="ECS\include\SystemManager.inl" />
     <None Include="ECS\include\View.inl" />
     <None Include="JsonReaderWriter.inl" />
-    <None Include="Reflection.inl" />
-    <None Include="SerializationMap.inl" />
+    <None Include="Reflection\include\Reflection.inl" />
+    <None Include="Reflection\include\SerializationMap.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

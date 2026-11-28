@@ -36,6 +36,10 @@
                 },
                 {
                     "type": "struct RendererComponent",
+                    "pTexture": {
+                        "type": "class Texture2D",
+                        "m_FilePath": "Textures/Qube/Qube.png"
+                    },
                     "Layer": 2,
                     "Space": 0,
                     "m_Entity": 0,

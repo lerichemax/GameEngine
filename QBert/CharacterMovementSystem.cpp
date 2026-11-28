@@ -27,6 +27,11 @@ void CharacterMovementSystem::Start()
 			pMoveComp->CurrentDirection = ConnectionDirection::null;
 			});
 	}
+
+	auto view = m_pRegistry->GetView<MovementComponent>();
+	for (Entity entity : view) {
+		MoveToCurrentQube(entity);
+	}
 }
 
 void CharacterMovementSystem::Update()

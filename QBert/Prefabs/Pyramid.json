@@ -9,7 +9,7 @@
                     "type": "class TransformComponent",
                     "m_WorldTransformMatrix": {
                         "position": {
-                            "x": -150.0,
+                            "x": -100.0,
                             "y": 100.0
                         },
                         "scale": {
@@ -20,7 +20,7 @@
                     },
                     "m_LocalTransformMatrix": {
                         "position": {
-                            "x": -150.0,
+                            "x": -100.0,
                             "y": 100.0
                         },
                         "scale": {

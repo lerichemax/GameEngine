@@ -30,18 +30,10 @@ void QubeSystem::Initialize()
 	{
 		auto* const pTextureRenderer = m_pRegistry->GetComponent<RendererComponent>(entity);
 		auto* const pQube = m_pRegistry->GetComponent<QubeComponent>(entity);
-		auto* const pTransform = m_pRegistry->GetComponent<TransformComponent>(entity);
 
 		pTextureRenderer->pTexture = pQube->pDefaultText;
 
-		pQube->CharacterPos.x = pTransform->GetLocation().x + pTextureRenderer->pTexture->GetWidth() / 4;
-		pQube->CharacterPos.y = pTransform->GetLocation().y - pTextureRenderer->pTexture->GetHeight() / 5;
 
-		pQube->EscheresqueRightPos.x = pTransform->GetLocation().x + (pTextureRenderer->pTexture->GetWidth() * 1.4f);
-		pQube->EscheresqueRightPos.y = pTransform->GetLocation().y + pTextureRenderer->pTexture->GetHeight();
-		
-		pQube->EscheresqueLeftPos.x = pTransform->GetLocation().x + (pTextureRenderer->pTexture->GetWidth() / 5.f);
-		pQube->EscheresqueLeftPos.y = pTransform->GetLocation().y + pTextureRenderer->pTexture->GetHeight();
 	}
 }
 

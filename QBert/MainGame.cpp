@@ -147,14 +147,17 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	auto qubeObject = qubePf->CreateGameObject();
 	qubeObject->GetTransform()->Scale(1.75f);
 	qubeObject->AddComponent<QubeComponent>();
-	qubeObject->AddComponent<RendererComponent>()->Layer = 2;
+
+	auto pRendererComponent = qubeObject->AddComponent<RendererComponent>();
+	pRendererComponent->Layer = 2;
+	pRendererComponent->pTexture = ResourceManager::Get().GetTexture("Textures/Qube/Qube.png");
 
 	pPrefabManager->SavePrefab(qubePf, "Qube");
 
 	//Pyramid
 	auto pyramidPf = pPrefabManager->CreatePrefab();
 	auto pyramidObject = pyramidPf->CreateGameObject();
-	pyramidObject->GetTransform()->SetLocation(-150.f, 100.f);
+	pyramidObject->GetTransform()->SetLocation(-100.f, 100.f);
 	pyramidObject->AddComponent<PyramidComponent>();
 	pPrefabManager->SavePrefab(pyramidPf, "Pyramid");
 

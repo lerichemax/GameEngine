@@ -116,10 +116,10 @@
     <ClInclude Include="Helpers.h">
       <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="Serializer.h">
+    <ClInclude Include="Reflection\include\Serializer.h">
       <Filter>Serialization</Filter>
     </ClInclude>
-    <ClInclude Include="Deserializer.h">
+    <ClInclude Include="Reflection\include\Deserializer.h">
       <Filter>Serialization</Filter>
     </ClInclude>
     <ClInclude Include="JsonReaderWriter.h">
@@ -143,7 +143,7 @@
     <ClInclude Include="Camera.h">
       <Filter>Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="Reflection.h">
+    <ClInclude Include="Reflection\include\Reflection.h">
       <Filter>Reflection</Filter>
     </ClInclude>
     <ClInclude Include="ECS\include\Registry.h">
@@ -227,16 +227,16 @@
     <ClInclude Include="Animation.h">
       <Filter>Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="TypeHash.h">
+    <ClInclude Include="Reflection\include\TypeHash.h">
       <Filter>Reflection</Filter>
     </ClInclude>
-    <ClInclude Include="TypeId.h">
+    <ClInclude Include="Reflection\include\TypeId.h">
       <Filter>Reflection</Filter>
     </ClInclude>
     <ClInclude Include="MemberVars.h">
       <Filter>Reflection</Filter>
     </ClInclude>
-    <ClInclude Include="VariableId.h">
+    <ClInclude Include="Reflection\include\VariableId.h">
       <Filter>Reflection</Filter>
     </ClInclude>
   </ItemGroup>
@@ -296,10 +296,10 @@
     <ClCompile Include="Timer.cpp">
       <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="Serializer.cpp">
+    <ClCompile Include="Reflection\src\Serializer.cpp">
       <Filter>Serialization</Filter>
     </ClCompile>
-    <ClCompile Include="Deserializer.cpp">
+    <ClCompile Include="Reflection\src\Deserializer.cpp">
       <Filter>Serialization</Filter>
     </ClCompile>
     <ClCompile Include="JsonReaderWriter.cpp">
@@ -317,10 +317,10 @@
     <ClCompile Include="Camera.cpp">
       <Filter>Rendering</Filter>
     </ClCompile>
-    <ClCompile Include="SerializationMap.h">
+    <ClCompile Include="Reflection\include\SerializationMap.h">
       <Filter>Serialization</Filter>
     </ClCompile>
-    <ClCompile Include="SerializationMap.cpp">
+    <ClCompile Include="Reflection\src\SerializationMap.cpp">
       <Filter>Serialization</Filter>
     </ClCompile>
     <ClCompile Include="ECS\src\Registry.cpp">
@@ -385,10 +385,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Reflection.inl">
+    <None Include="Reflection\include\Reflection.inl">
       <Filter>Reflection</Filter>
     </None>
-    <None Include="SerializationMap.inl">
+    <None Include="Reflection\include\SerializationMap.inl">
       <Filter>Serialization</Filter>
     </None>
     <None Include="JsonReaderWriter.inl">

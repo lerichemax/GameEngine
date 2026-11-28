@@ -19,9 +19,9 @@
 #include "CharacterPoint.h"
 #include "AiControllerComponent.h"
 #include "CoilyComponent.h"
-#include "CharacterPoint.h"
 #include "ColliderComponent.h"
 #include "DiskComponent.h"
+#include "PyramidComponent.h"
 
 #include "Registry.h"
 
@@ -42,6 +42,15 @@ void QBertSystem::Start()
 				GetHurt(entity);
 			}
 		});
+
+		auto pMovementComponent = m_pRegistry->GetComponent<MovementComponent>(entity);
+		auto pyramidView = m_pRegistry->GetView<PyramidComponent>();
+
+		for (Entity pyramidEntity : pyramidView) {
+			auto pPyramidComp = m_pRegistry->GetComponent<PyramidComponent>(pyramidEntity);
+			pMovementComponent->CurrentQube = pPyramidComp->Qubes.front();
+			ResetToCurrentQube(entity);
+		}
 	}
 
 	auto* const pMoveSystem = m_pRegistry->GetSystem<CharacterMovementSystem>();
@@ -97,6 +106,8 @@ void QBertSystem::Start()
 			m_pRegistry->GetComponent<CharacterPoint>(entity)->AddPoints(points);
 		}
 	});
+
+
 }
 
 void QBertSystem::Update()
