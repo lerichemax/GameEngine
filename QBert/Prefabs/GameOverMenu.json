@@ -37,7 +37,7 @@
                 {
                     "type": "struct RendererComponent",
                     "Layer": 10,
-                    "Space": 0,
+                    "Space": 1,
                     "pShape": {
                         "type": "struct geo::Rectangle",
                         "Width": 900,

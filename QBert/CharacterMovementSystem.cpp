@@ -28,7 +28,7 @@ void CharacterMovementSystem::Start()
 			});
 	}
 
-	auto view = m_pRegistry->GetView<MovementComponent>();
+	auto view = m_pRegistry->GetView<MovementComponent, QbertComponent>();
 	for (Entity entity : view) {
 		MoveToCurrentQube(entity);
 	}

@@ -386,6 +386,7 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	pShapeRenderer = menuObj->AddComponent<RendererComponent>();
 	pShapeRenderer->SetShape(std::make_unique<geo::Rectangle>(glm::vec2{0,0},NapoleonEngine::GetEngine()->GetWindowWidth(), NapoleonEngine::GetEngine()->GetWindowHeight(), Color{0,0,0, 255}, true ));
 	pShapeRenderer->Layer = 10;
+	pShapeRenderer->Space = RenderSpace::Screen;
 
 	textObject = quitMenuPrefab->CreateGameObject();
 
