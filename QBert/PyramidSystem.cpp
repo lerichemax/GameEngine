@@ -50,6 +50,16 @@ void PyramidSystem::Initialize()
 			pPyramidComp->Qubes.push_back(pQubeObj->GetEntity());
 
 			auto pQube = pQubeObj->GetComponent<QubeComponent>();
+			auto* const pTextureRenderer = m_pRegistry->GetComponent<RendererComponent>(pQubeObj->GetEntity());
+			auto* const pQubeTransform = m_pRegistry->GetComponent<TransformComponent>(pQubeObj->GetEntity());
+			pQube->CharacterPos.x = pQubeTransform->GetLocation().x + pTextureRenderer->pTexture->GetWidth() / 4;
+			pQube->CharacterPos.y = pQubeTransform->GetLocation().y - pTextureRenderer->pTexture->GetHeight() / 5;
+
+			pQube->EscheresqueRightPos.x = pQubeTransform->GetLocation().x + (pTextureRenderer->pTexture->GetWidth() * 1.4f);
+			pQube->EscheresqueRightPos.y = pQubeTransform->GetLocation().y + pTextureRenderer->pTexture->GetHeight();
+
+			pQube->EscheresqueLeftPos.x = pQubeTransform->GetLocation().x + (pTextureRenderer->pTexture->GetWidth() / 5.f);
+			pQube->EscheresqueLeftPos.y = pQubeTransform->GetLocation().y + pTextureRenderer->pTexture->GetHeight();
 
 			if (i == pPyramidComp->MAX_WIDTH)
 			{

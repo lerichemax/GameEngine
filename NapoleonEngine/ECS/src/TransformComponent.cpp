@@ -170,6 +170,22 @@ glm::mat3x3 TransformComponent::BuildTransformMatrix(glm::vec2 const& translatio
 	return trans * rotation * scaling;
 }
 
+TransformComponent* const TransformComponent::GetParent() const
+{
+	return m_pParent;
+}
+
+void TransformComponent::SetParent(TransformComponent* pParent)
+{
+	m_pParent = pParent;
+	if (!IS_VALID(pParent))
+	{
+		return;
+	}
+
+	m_LocalTransformMatrix = glm::inverse(m_pParent->m_WorldTransformMatrix) * m_WorldTransformMatrix;
+}
+
 bool TransformComponent::WasChanged() const
 {
 	return m_bWasChanged && IS_VALID(m_pParent) ? m_pParent->WasChanged() : true;

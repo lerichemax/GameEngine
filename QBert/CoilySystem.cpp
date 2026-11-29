@@ -35,6 +35,15 @@ void CoilySystem::Start()
 		HandleJumpToDeath(entity);
 	});
 
+	pJumper->OnFell.Subscribe([this](Entity entity) {
+		auto* const pEnemy = m_pRegistry->GetComponent<CoilyComponent>(entity);
+		if (IS_VALID(pEnemy) && pEnemy->IsActive())
+		{
+			ResetCoily(entity);
+		}
+		
+		});
+
 	pJumper->OnJumpLanded.Subscribe([this](Entity entity) {
 		if (!m_pRegistry->EntityHasTag(entity, ENEMY_TAG))
 		{
@@ -162,6 +171,7 @@ void CoilySystem::ResetCoily(Entity entity)
 
 	pMovement->bCanMove = true;
 
+	m_pRegistry->GetComponent<AiControllerComponent>(entity)->SetActive(false);
 	auto* const pCoily = m_pRegistry->GetComponent<CoilyComponent>(entity);
 	pCoily->CurrentlyInQueue = 0;
 	pCoily->SetActive(false);

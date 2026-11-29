@@ -27,6 +27,11 @@ void CharacterMovementSystem::Start()
 			pMoveComp->CurrentDirection = ConnectionDirection::null;
 			});
 	}
+
+	auto view = m_pRegistry->GetView<MovementComponent, QbertComponent>();
+	for (Entity entity : view) {
+		MoveToCurrentQube(entity);
+	}
 }
 
 void CharacterMovementSystem::Update()
@@ -85,7 +90,7 @@ void CharacterMovementSystem::Move(Entity entity)
 
 		pDisk->QbertEntity = entity;
 		pTransform->SetLocation(pDiskTransform->GetLocation());
-		pTransform->m_pParent = pDiskTransform;
+		pTransform->SetParent(pDiskTransform);
 
 		pMoveComp->CurrentQube = NULL_ENTITY;
 

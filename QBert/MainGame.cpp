@@ -147,14 +147,17 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	auto qubeObject = qubePf->CreateGameObject();
 	qubeObject->GetTransform()->Scale(1.75f);
 	qubeObject->AddComponent<QubeComponent>();
-	qubeObject->AddComponent<RendererComponent>()->Layer = 2;
+
+	auto pRendererComponent = qubeObject->AddComponent<RendererComponent>();
+	pRendererComponent->Layer = 2;
+	pRendererComponent->pTexture = ResourceManager::Get().GetTexture("Textures/Qube/Qube.png");
 
 	pPrefabManager->SavePrefab(qubePf, "Qube");
 
 	//Pyramid
 	auto pyramidPf = pPrefabManager->CreatePrefab();
 	auto pyramidObject = pyramidPf->CreateGameObject();
-	pyramidObject->GetTransform()->SetLocation(-150.f, 100.f);
+	pyramidObject->GetTransform()->SetLocation(-200.f, 100.f);
 	pyramidObject->AddComponent<PyramidComponent>();
 	pPrefabManager->SavePrefab(pyramidPf, "Pyramid");
 
@@ -383,6 +386,7 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	pShapeRenderer = menuObj->AddComponent<RendererComponent>();
 	pShapeRenderer->SetShape(std::make_unique<geo::Rectangle>(glm::vec2{0,0},NapoleonEngine::GetEngine()->GetWindowWidth(), NapoleonEngine::GetEngine()->GetWindowHeight(), Color{0,0,0, 255}, true ));
 	pShapeRenderer->Layer = 10;
+	pShapeRenderer->Space = RenderSpace::Screen;
 
 	textObject = quitMenuPrefab->CreateGameObject();
 

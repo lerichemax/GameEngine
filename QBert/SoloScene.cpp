@@ -102,7 +102,7 @@ void SoloScene::Initialize()
 	pSpawnerComp->SpawnedEnemies.push_back(Instantiate("Slick")->GetEntity());
 	pSpawnerComp->SpawnedEnemies.push_back(Instantiate("Sam")->GetEntity());
 
-	//	Coily
+	////	Coily
 	auto pCoilySpawnerObj = CreateGameObject();
 	pSpawnerComp = pCoilySpawnerObj->AddComponent<EnemySpawnerComponent>();
 	pSpawnerComp->MaxEnemies = 1;
@@ -110,7 +110,7 @@ void SoloScene::Initialize()
 	pSpawnerComp->Type = EnemyType::Coily;
 	pSpawnerComp->SpawnedEnemies.push_back(Instantiate("Coily")->GetEntity());
 
-	//	Ugg
+	////	Ugg
 	auto pUggObject = CreateGameObject();
 	pSpawnerComp = pUggObject->AddComponent<EnemySpawnerComponent>();
 	pSpawnerComp->MaxEnemies = 2;

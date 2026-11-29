@@ -74,7 +74,6 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 62,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": 400.0,
@@ -97,6 +96,7 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_pParent": 62,
                     "m_Entity": 1,
                     "m_IsActive": true,
                     "m_IsUnique": true,
@@ -140,7 +140,6 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 62,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": 400.0,
@@ -163,6 +162,7 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_pParent": 62,
                     "m_Entity": 2,
                     "m_IsActive": true,
                     "m_IsUnique": true,
@@ -240,7 +240,6 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 62,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": 400.0,
@@ -263,6 +262,7 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_pParent": 62,
                     "m_Entity": 3,
                     "m_IsActive": true,
                     "m_IsUnique": true,
@@ -345,7 +345,6 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 62,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": 400.0,
@@ -368,6 +367,7 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_pParent": 62,
                     "m_Entity": 4,
                     "m_IsActive": true,
                     "m_IsUnique": true,

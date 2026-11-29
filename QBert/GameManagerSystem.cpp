@@ -94,9 +94,15 @@ void GameManagerSystem::SubscribeLifeSystem()
 		{
 			switch (m_GameMode)
 			{
-			case GameMode::Normal:
-				m_pRegistry->GetSystem<EnemySpawnerSystem>()->Reset();
-				break;
+				case GameMode::Normal:
+				{
+					auto* const pEnemySpawner = m_pRegistry->GetSystem<EnemySpawnerSystem>();
+					if (IS_VALID(pEnemySpawner)) {
+						pEnemySpawner->Reset();
+					}
+
+					break;
+				}
 			case GameMode::Versus:
 				HandleEndRound(false);
 			break;
