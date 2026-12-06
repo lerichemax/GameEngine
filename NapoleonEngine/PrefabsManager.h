@@ -2,10 +2,12 @@
 
 #include <memory>
 
+#include "Singleton.h"
+
 class Scene;
 class Prefab;
 class JSonReader;
-class PrefabsManager final
+class PrefabsManager final : public Singleton<PrefabsManager>
 {
 public:
 	PrefabsManager();
@@ -15,8 +17,8 @@ public:
 	PrefabsManager& operator=(PrefabsManager const&) = delete;
 	PrefabsManager& operator=(PrefabsManager&&) = delete;
 		
-	std::shared_ptr<Prefab> CreatePrefab(); //Create and save prefab immediately ?
-	void SavePrefab(std::shared_ptr<Prefab> pPrefab, std::string const& name);
+	std::shared_ptr<Prefab> CreatePrefab(std::string const& name);
+	void SavePrefab(std::weak_ptr<Prefab> pPrefab);
 	void InstantiatePrefab(std::string const& name, Scene* const targetScene) const;
 
 private:

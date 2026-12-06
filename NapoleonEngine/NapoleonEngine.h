@@ -7,10 +7,11 @@ namespace ecs {
 class Renderer;
 class Timer;
 class PrefabsManager;
+class Prefab;
 class NapoleonEngine
 {
 public:
-	virtual void RegisterScenes() const = 0;
+	NapoleonEngine(unsigned int Width, unsigned int Height, std::string const& name);
 	virtual void Cleanup();
 	void Run();
 		
@@ -20,10 +21,7 @@ public:
 	int GetWindowWidth() const;
 	int GetWindowHeight() const;
 
-protected:
-	NapoleonEngine(unsigned int Width, unsigned int Height, std::string const& name, bool bCreatePrefabs);
-
-	virtual void CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) const {};
+	void AddPrefab(Prefab const* pPrefab) const;
 
 private:
 	static bool m_bQuit;
@@ -31,9 +29,6 @@ private:
 
 	std::unique_ptr<Renderer> m_pRenderer;
 	std::unique_ptr<Timer> m_pTimer;
-	std::shared_ptr<PrefabsManager> m_pPrefabManager;
-
-	bool m_bCreatePrefabs;
 
 	void StartHeapControl();
 	void DumpMemoryLeaks();

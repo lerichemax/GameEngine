@@ -239,6 +239,8 @@
     <ClInclude Include="Reflection\include\VariableId.h">
       <Filter>Reflection</Filter>
     </ClInclude>
+    <ClInclude Include="Prefab.h" />
+    <ClInclude Include="Config.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputManager.cpp">
@@ -383,6 +385,7 @@
     <ClCompile Include="Animation.cpp">
       <Filter>Rendering</Filter>
     </ClCompile>
+    <ClCompile Include="Prefab.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Reflection\include\Reflection.inl">

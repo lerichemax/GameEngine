@@ -38,8 +38,7 @@ void ScriptingSystem::Update()
 {
 	auto view = m_pRegistry->GetView<ScriptComponent>();
 
-	std::string file{};
-
+	
 	for (Entity entity : view)
 	{
 		auto* const pScript = m_pRegistry->GetComponent<ScriptComponent>(entity);
@@ -49,7 +48,7 @@ void ScriptingSystem::Update()
 			return;
 		}
 
-		file = SCRIPT_FOLDER + pScript->ScriptFile + ".lua";
+		std::string file = SCRIPT_FOLDER + pScript->ScriptFile + ".lua";
 
 		luaL_dofile(m_pState, file.c_str());
 		lua_getglobal(m_pState, "update");

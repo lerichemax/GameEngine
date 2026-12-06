@@ -253,6 +253,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClInclude Include="AnimationSystem.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Command.h" />
+    <ClInclude Include="Config.h" />
     <ClInclude Include="ECS\include\AudioComponent.h" />
     <ClInclude Include="ECS\include\AudioSystem.h" />
     <ClInclude Include="ECS\include\ButtonComponent.h" />
@@ -280,6 +281,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClInclude Include="Event.h" />
     <ClInclude Include="Factories.h" />
     <ClInclude Include="MemberVars.h" />
+    <ClInclude Include="Prefab.h" />
     <ClInclude Include="Reflection\include\Reflection.h" />
     <ClInclude Include="Debugger.h" />
     <ClInclude Include="Reflection\include\Deserializer.h" />
@@ -353,6 +355,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClCompile Include="AnimationSystem.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Debugger.cpp" />
+    <ClCompile Include="Prefab.cpp" />
     <ClCompile Include="Reflection\src\Deserializer.cpp" />
     <ClCompile Include="ECS\src\AudioComponent.cpp" />
     <ClCompile Include="ECS\src\AudioSystem.cpp" />

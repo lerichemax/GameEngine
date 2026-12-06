@@ -33,6 +33,5 @@ private:
 	SceneManager();
 
 	void Update();
-	void SetPrefabsManagerPtr(std::weak_ptr<PrefabsManager> pPrefabsManager);
 	void CleanUp();
 };

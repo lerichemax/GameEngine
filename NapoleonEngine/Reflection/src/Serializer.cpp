@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "JsonReaderWriter.h"
+#include "Prefab.h"
 
 int IContextSerializable::Id = 0;
 

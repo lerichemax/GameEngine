@@ -72,44 +72,6 @@ std::shared_ptr<GameObject> BaseScene::CreateGameObjectNoTransform()
 }
 
 //************************************
-// Prefab
-//************************************
-
-Prefab::Prefab()
-	:BaseScene(),
-	m_pRootEntity{ NULL_ENTITY }
-{
-}
-
-std::shared_ptr<GameObject> Prefab::CreateGameObject()
-{
-	auto newobject = BaseScene::CreateGameObject();
-
-	if (m_pRootEntity == NULL_ENTITY)
-	{
-		m_pRootEntity = newobject->GetEntity();
-	}
-	else
-	{
-		m_pRegistry->AddChild(m_pRootEntity, newobject->GetEntity());
-	}
-
-	return newobject;
-}
-
-void Prefab::SetName(std::string const& name)
-{
-	m_Name = name;
-}
-
-void Prefab::Serialize(StreamWriter& writer) const
-{
-	writer.WriteString("name", m_Name);
-
-	m_pRegistry->SerializeEntities(writer);
-}
-
-//************************************
 // Scene
 //************************************
 
@@ -230,7 +192,7 @@ std::shared_ptr<GameObject> Scene::InstantiatePrefab(std::string const& name)
 {
 	size_t index = m_pRegistry->GetNextEntityIdx();
 
-	m_pPrefabsManager->InstantiatePrefab(name, this);
+	PrefabsManager::Get().InstantiatePrefab(name, this);
 
 	return std::shared_ptr<GameObject>(new GameObject{ m_pRegistry->GetNewEntityAtIndex(index), m_pRegistry.get() });
 }
@@ -239,7 +201,7 @@ std::shared_ptr<GameObject> Scene::InstantiatePrefab(std::string const& name, gl
 {
 	size_t index = m_pRegistry->GetNextEntityIdx();
 
-	m_pPrefabsManager->InstantiatePrefab(name, this);
+	PrefabsManager::Get().InstantiatePrefab(name, this);
 
 	auto pNewObject = std::shared_ptr<GameObject>(new GameObject{ m_pRegistry->GetNewEntityAtIndex(index), m_pRegistry.get() });
 
