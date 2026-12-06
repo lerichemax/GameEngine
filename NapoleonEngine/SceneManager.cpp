@@ -25,15 +25,12 @@ public:
 	void LoadScene(std::string const& name);
 	void ReloadCurrentScene();
 	Scene* GetActiveScene() const;
-	void SetPrefabsManagerPtr(std::weak_ptr<PrefabsManager> pPrefabsManager);
 
 private:
 	Scene* m_pNextActiveScene;
 
 	Scene* m_pActiveScene;
 	std::map <std::string, Scene*> m_pScenesMap;
-
-	std::weak_ptr<PrefabsManager> m_pPrefabsManager;
 };
 
 SceneManager::SceneManagerImpl::SceneManagerImpl()
@@ -97,14 +94,14 @@ Scene const* SceneManager::SceneManagerImpl::GetScene(std::string const& sceneNa
 
 void SceneManager::SceneManagerImpl::LoadScene(std::string const& name)
 {
-	auto scene = m_pScenesMap.at(name);
-	if (scene == nullptr)
+	auto pScene = m_pScenesMap.at(name);
+	if (pScene == nullptr)
 	{
 		LOG_WARNING("SceneManager::LoadScene - > Wrong scene name!");
 		return;
 	}
 	
-	m_pNextActiveScene = scene;
+	m_pNextActiveScene = pScene;
 }
 
 void SceneManager::SceneManagerImpl::ReloadCurrentScene()
@@ -124,18 +121,12 @@ Scene* SceneManager::SceneManagerImpl::GetActiveScene() const
 	return m_pActiveScene;
 }
 
-void SceneManager::SceneManagerImpl::SetPrefabsManagerPtr(std::weak_ptr<PrefabsManager> pPrefabsManager)
-{
-	m_pPrefabsManager = pPrefabsManager;
-}
-
 void SceneManager::SceneManagerImpl::AddScene(Scene* pScene)
 {
 	if (m_pScenesMap.find(pScene->m_Name) != m_pScenesMap.end())
 	{
 		LOG_ERROR("SceneManager::AddScene - > The scene %s can't be added twice", pScene->GetName().c_str());
 	}
-	pScene->m_pPrefabsManager = m_pPrefabsManager.lock();
 	m_pScenesMap.insert(std::make_pair(pScene->m_Name, pScene));
 }
 
@@ -167,11 +158,6 @@ SceneManager::~SceneManager()
 void SceneManager::Update()
 {
 	m_pImpl->Update();
-}
-
-void SceneManager::SetPrefabsManagerPtr(std::weak_ptr<PrefabsManager> pPrefabsManager)
-{
-	m_pImpl->SetPrefabsManagerPtr(pPrefabsManager);
 }
 
 void SceneManager::CleanUp()

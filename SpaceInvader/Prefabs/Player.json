@@ -67,22 +67,10 @@
             "components": [
                 {
                     "type": "class TransformComponent",
-                    "m_pParent": 4,
                     "m_WorldTransformMatrix": {
                         "position": {
                             "x": 8.5,
-                            "y": 149.0
-                        },
-                        "scale": {
-                            "x": 1.5,
-                            "y": 1.5
-                        },
-                        "rotation": 0.0
-                    },
-                    "m_LocalTransformMatrix": {
-                        "position": {
-                            "x": 8.5,
-                            "y": -1.0
+                            "y": 99.0
                         },
                         "scale": {
                             "x": 1.0,
@@ -90,6 +78,18 @@
                         },
                         "rotation": 0.0
                     },
+                    "m_LocalTransformMatrix": {
+                        "position": {
+                            "x": 5.6666669845581059,
+                            "y": -34.0
+                        },
+                        "scale": {
+                            "x": 0.6666666865348816,
+                            "y": 0.6666666865348816
+                        },
+                        "rotation": 0.0
+                    },
+                    "m_pParent": 4,
                     "m_Entity": 1,
                     "m_IsActive": true,
                     "m_IsUnique": true,

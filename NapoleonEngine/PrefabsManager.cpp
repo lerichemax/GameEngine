@@ -2,7 +2,7 @@
 #include "PrefabsManager.h"
 
 #include "TransformComponent.h"
-#include "Scene.h"
+#include "Prefab.h"
 
 #include "Serializer.h"
 #include "Deserializer.h"
@@ -27,8 +27,8 @@ public:
 	PrefabsManagerImpl& operator=(PrefabsManagerImpl const&) = delete;
 	PrefabsManagerImpl& operator=(PrefabsManagerImpl&&) = delete;
 
-	std::shared_ptr<Prefab> CreatePrefab();
-	void SavePrefab(std::shared_ptr<Prefab> pPrefab, std::string const& name);
+	std::shared_ptr<Prefab> CreatePrefab(std::string const& name);
+	void SavePrefab(Prefab const* pPrefab);
 	void InstantiatePrefab(std::string const& name, Scene* const targetScene) const;
 
 private:
@@ -45,19 +45,18 @@ PrefabsManager::PrefabsManagerImpl::PrefabsManagerImpl()
 {
 }
 
-std::shared_ptr<Prefab> PrefabsManager::PrefabsManagerImpl::CreatePrefab()
+std::shared_ptr<Prefab> PrefabsManager::PrefabsManagerImpl::CreatePrefab(std::string const& name)
 {
 
-	auto pPrefab = std::make_shared<Prefab>();
+	auto pPrefab = std::make_shared<Prefab>(name);
 
 	return pPrefab;
 }
 
-void PrefabsManager::PrefabsManagerImpl::SavePrefab(std::shared_ptr<Prefab> pPrefab, std::string const& name)
+void PrefabsManager::PrefabsManagerImpl::SavePrefab(Prefab const* pPrefab)
 {
-	pPrefab->SetName(name);
 	auto writtenPrefab = m_pSerializer->Serialize(*pPrefab);
-	SavePrefabToFile(name, writtenPrefab.get());
+	SavePrefabToFile(pPrefab->m_Name, writtenPrefab.get());
 }
 
 void PrefabsManager::PrefabsManagerImpl::InstantiatePrefab(std::string const& name, Scene* const targetScene) const
@@ -136,14 +135,14 @@ PrefabsManager::~PrefabsManager()
 
 }
 
-std::shared_ptr<Prefab> PrefabsManager::CreatePrefab()
+std::shared_ptr<Prefab> PrefabsManager::CreatePrefab(std::string const& name)
 {
-	return m_pImpl->CreatePrefab();
+	return m_pImpl->CreatePrefab(name);
 }
 
-void PrefabsManager::SavePrefab(std::shared_ptr<Prefab> pPrefab, std::string const& name)
+void PrefabsManager::SavePrefab(std::weak_ptr<Prefab> pPrefab)
 {
-	return m_pImpl->SavePrefab(pPrefab, name);
+	return m_pImpl->SavePrefab(pPrefab.lock().get());
 }
 
 void PrefabsManager::InstantiatePrefab(std::string const& name, Scene* const targetScene) const

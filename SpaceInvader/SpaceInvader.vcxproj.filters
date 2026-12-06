@@ -13,7 +13,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="MainGame.cpp" />
     <ClCompile Include="GameScene.cpp">
       <Filter>Scenes</Filter>
     </ClCompile>
@@ -34,7 +33,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="MainGame.h" />
     <ClInclude Include="GameScene.h">
       <Filter>Scenes</Filter>
     </ClInclude>

@@ -24,14 +24,14 @@
 #include "FPSCounter.h"
 #include "Scene.h"
 
+#include "Config.h"
+
 bool NapoleonEngine::m_bQuit = false;
 NapoleonEngine* NapoleonEngine::m_pEngine = nullptr;
 
-NapoleonEngine::NapoleonEngine(unsigned int Width, unsigned int Height, std::string const& name, bool bCreatePrefabs)
+NapoleonEngine::NapoleonEngine(unsigned int Width, unsigned int Height, std::string const& name)
 	: m_pRenderer{std::make_unique<Renderer>(Width, Height, name)},
-	m_pTimer{ std::unique_ptr<Timer>(new Timer{}) },
-	m_pPrefabManager{std::make_shared<PrefabsManager>()},
-	m_bCreatePrefabs{ bCreatePrefabs }
+	m_pTimer{ std::unique_ptr<Timer>(new Timer{}) }
 {
 	assert(m_pEngine == nullptr && "Trying to instantiate more than one Engine instance");
 
@@ -92,13 +92,6 @@ void NapoleonEngine::Run()
 {
 	StartHeapControl();
 
-	if (m_bCreatePrefabs)
-	{
-		CreatePrefabs(m_pPrefabManager);
-	}
-	SceneManager::Get().SetPrefabsManagerPtr(m_pPrefabManager);
-	RegisterScenes();
-
 	{
 		auto& sceneManager = SceneManager::Get();
 		auto& input = InputManager::Get();
@@ -117,8 +110,6 @@ void NapoleonEngine::Run()
 	}
 
 	Cleanup();
-
-	DumpMemoryLeaks();
 }
 
 void NapoleonEngine::StartHeapControl()
@@ -131,14 +122,10 @@ void NapoleonEngine::StartHeapControl()
 	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 
 	// Set a breakpoint on the specified object allocation order number
-	//_CrtSetBreakAlloc(186);
-
-#endif
-}
-
-void NapoleonEngine::DumpMemoryLeaks()
-{
-#if defined(DEBUG) | defined(_DEBUG)
-	_CrtDumpMemoryLeaks();
+	int address = -1;
+	if (Debugger::Get().TryGetConfig(debug::HEAP_ADDRESS, address))
+	{
+		_CrtSetBreakAlloc(address);
+	}
 #endif
 }

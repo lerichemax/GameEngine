@@ -228,7 +228,7 @@ void MainGame::CreatePrefabs(std::shared_ptr<PrefabsManager> pPrefabManager) con
 	pMover->SetTextureJumpNames("Textures/Enemies/Coily/Coily_Egg_Big.png", "Textures/Enemies/Coily/Coily_Egg_Big.png", "", "");
 	pMover->Mode = MovementMode::Normal;
 
-	pCoilyObject->AddComponent<JumpComponent>()->Direction = { 0, -1 };;
+	pCoilyObject->AddComponent<JumpComponent>()->Direction = { 0, -1 };
 	pCoilyObject->AddComponent<CharacterLives>()->Init(1);
 
 	pAiController = pCoilyObject->AddComponent<AiControllerComponent>();

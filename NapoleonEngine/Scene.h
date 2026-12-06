@@ -44,23 +44,6 @@ protected:
 	std::shared_ptr<GameObject> CreateGameObjectNoTransform();
 };
 
-class Prefab : public BaseScene
-{
-	friend class PrefabsManager;
-	friend class Scene;
-public:
-	explicit Prefab();
-
-	std::shared_ptr<GameObject> CreateGameObject() override;
-	void Serialize(StreamWriter& writer) const;
-
-protected:
-	void SetName(std::string const& name);
-
-private:
-	ecs::Entity m_pRootEntity;
-};
-
 class Scene : public BaseScene
 {
 public:
@@ -98,7 +81,6 @@ private:
 	UiSystem* m_pUi;
 
 	std::unique_ptr<Camera2D> m_pCamera;
-	std::shared_ptr<PrefabsManager> m_pPrefabsManager;
 
 	std::vector<ecs::System*> m_pSystems;
 

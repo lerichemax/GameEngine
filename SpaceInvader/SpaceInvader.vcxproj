@@ -150,7 +150,6 @@
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="LifeSystem.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="MainGame.cpp" />
     <ClCompile Include="PlayerComponent.cpp" />
     <ClCompile Include="PlayerControllerSystem.cpp" />
     <ClCompile Include="ProjectileSystem.cpp" />
@@ -161,7 +160,6 @@
     <ClInclude Include="EnemySystem.h" />
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="LifeSystem.h" />
-    <ClInclude Include="MainGame.h" />
     <ClInclude Include="PlayerComponent.h" />
     <ClInclude Include="PlayerControllerSystem.h" />
     <ClInclude Include="ProjectileComponent.h" />
