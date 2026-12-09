@@ -71,8 +71,8 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)3rdParty\lua\src;$(IncludePath)</IncludePath>
-    <LibraryPath>$(SolutionDir)3rdParty\lua\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(SolutionDir)NapoleonEngine\3rdParty\lua\src;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)NapoleonEngine\3rdParty\lua\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -110,7 +110,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)NapoleonEngine;$(SolutionDir)NapoleonEngine\Reflection\include;$(SolutionDir)NapoleonEngine\ECS\include;$(SolutionDir)3rdParty\glm;$(SolutionDir)3rdParty\SDL2_ttf\include;$(SolutionDir)3rdParty\SDL2\include;$(SolutionDir)3rdParty\rapidjson;$(SolutionDir)3rdParty\lua\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)NapoleonEngine;$(SolutionDir)NapoleonEngine\Reflection\include;$(SolutionDir)NapoleonEngine\ECS\include;$(SolutionDir)NapoleonEngine\3rdParty\glm;$(SolutionDir)NapoleonEngine\3rdParty\SDL2_ttf\include;$(SolutionDir)NapoleonEngine\3rdParty\SDL2\include;$(SolutionDir)NapoleonEngine\3rdParty\rapidjson;$(SolutionDir)NapoleonEngine\3rdParty\lua\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <TreatWarningAsError>true</TreatWarningAsError>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <UseStandardPreprocessor>true</UseStandardPreprocessor>

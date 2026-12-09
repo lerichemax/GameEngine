@@ -72,30 +72,6 @@
     <ClInclude Include="Texture2D.h">
       <Filter>Rendering</Filter>
     </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imconfig.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imgui.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imgui_internal.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imstb_rectpack.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imstb_textedit.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\imstb_truetype.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\backends\imgui_impl_opengl2.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="..\3rdParty\imgui\backends\imgui_impl_sdl.h">
-      <Filter>imgui</Filter>
-    </ClInclude>
     <ClInclude Include="Command.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SoundEffect.h">
@@ -241,6 +217,15 @@
     </ClInclude>
     <ClInclude Include="Prefab.h" />
     <ClInclude Include="Config.h" />
+    <ClInclude Include="3rdParty\imgui\imstb_truetype.h" />
+    <ClInclude Include="3rdParty\imgui\imstb_textedit.h" />
+    <ClInclude Include="3rdParty\imgui\imstb_rectpack.h" />
+    <ClInclude Include="3rdParty\imgui\imgui_internal.h" />
+    <ClInclude Include="3rdParty\imgui\imgui.h" />
+    <ClInclude Include="3rdParty\imgui\imconfig.h" />
+    <ClInclude Include="3rdParty\imgui\backends\imgui_impl_sdl.h" />
+    <ClInclude Include="3rdParty\imgui\backends\imgui_impl_opengl2.h" />
+    <ClInclude Include="3rdParty\imgui\backends\imgui_impl_opengl3.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputManager.cpp">
@@ -263,27 +248,6 @@
     </ClCompile>
     <ClCompile Include="Texture2D.cpp">
       <Filter>Rendering</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\imgui.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\imgui_demo.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\imgui_draw.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\imgui_tables.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\imgui_widgets.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\backends\imgui_impl_opengl2.cpp">
-      <Filter>imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\3rdParty\imgui\backends\imgui_impl_sdl.cpp">
-      <Filter>imgui</Filter>
     </ClCompile>
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SoundEffect.cpp">
@@ -386,6 +350,14 @@
       <Filter>Rendering</Filter>
     </ClCompile>
     <ClCompile Include="Prefab.cpp" />
+    <ClCompile Include="3rdParty\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="3rdParty\imgui\imgui_tables.cpp" />
+    <ClCompile Include="3rdParty\imgui\imgui_draw.cpp" />
+    <ClCompile Include="3rdParty\imgui\imgui_demo.cpp" />
+    <ClCompile Include="3rdParty\imgui\imgui.cpp" />
+    <ClCompile Include="3rdParty\imgui\backends\imgui_impl_sdl.cpp" />
+    <ClCompile Include="3rdParty\imgui\backends\imgui_impl_opengl2.cpp" />
+    <ClCompile Include="3rdParty\imgui\backends\imgui_impl_opengl3.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Reflection\include\Reflection.inl">
