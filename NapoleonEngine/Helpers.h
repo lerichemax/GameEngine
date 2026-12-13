@@ -8,17 +8,6 @@
 #include "TransformComponent.h"
 #include "Camera.h"
 
-#define SAFE_DELETE(ptr) \
-	if (ptr != nullptr) \
-	{\
-		delete(ptr);\
-		ptr = nullptr;\
-	}\
-
-#define IS_VALID(ptr) (ptr != nullptr) \
-
-#define NULL_ENTITY -1
-
 
 inline glm::vec2 TransformPoint(glm::vec2 const& point, glm::mat3x3 const& mat)
 {

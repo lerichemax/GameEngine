@@ -121,7 +121,7 @@ Scene* SceneManager::SceneManagerImpl::GetActiveScene() const
 	return m_pActiveScene;
 }
 
-void SceneManager::SceneManagerImpl::AddScene(Scene* pScene)
+void SceneManager::SceneManagerImpl::AddScene(Scene* pScene) //TODO: use unique ptr ?
 {
 	if (m_pScenesMap.find(pScene->m_Name) != m_pScenesMap.end())
 	{

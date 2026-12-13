@@ -1,5 +1,6 @@
 #pragma once
 #include "Registry.h"
+#include "Macros.h"
 
 namespace ecs
 {
@@ -103,6 +104,11 @@ namespace ecs
 	T* const Registry::RegisterSystem()
 	{
 		auto pSystem = m_pSystemManager->RegisterSystem<T>(this);
+		if (!IS_VALID(pSystem))
+		{
+			return nullptr;
+		}
+
 		pSystem->m_pRegistry = this;
 
 		return pSystem;

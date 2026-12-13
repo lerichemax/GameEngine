@@ -13,7 +13,6 @@
 #include "AudioSystem.h"
 #include "System.h"
 #include "UiSystem.h"
-#include "ScriptingSystem.h"
 #include "FPSCounterSystem.h"
 
 #include "TransformComponent.h"
@@ -102,18 +101,19 @@ void Scene::OnLoad()
 {
 	TimerLocator::Get()->SetTimeScale(1);
 	m_pRegistry = std::make_unique<Registry>();
+	//TODO: global systems out of the scene
 	m_pTransformSystem = m_pRegistry->RegisterSystem<TransformSystem>();
 	m_pCollisionSystem = m_pRegistry->RegisterSystem<CollisionSystem>();
 	m_pAudio = m_pRegistry->RegisterSystem<AudioSystem>();
 	m_pUi = m_pRegistry->RegisterSystem<UiSystem>();
 
-	m_pSystems.push_back(m_pRegistry->RegisterSystem<ScriptingSystem>());
 	m_pSystems.push_back(m_pRegistry->RegisterSystem<TextRendererSystem>());
 
 	CameraLocator::RegisterCamera(m_pCamera.get());
 
 	m_bIsActive = true;
 
+	//TODO : make it conditional
 	AddFPSCounter();
 	
 	Initialize();
@@ -164,6 +164,7 @@ void Scene::AddFPSCounter()
 	fpsCounterObject->GetTransform()->SetLocation(20.f, 20.f);
 
 	AddSystem<FPSCounterSystem>();
+	AddSystem<TextRendererSystem>();
 }
 
 void Scene::Update()

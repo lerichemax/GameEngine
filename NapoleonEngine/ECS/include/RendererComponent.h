@@ -23,7 +23,7 @@ public:
 	PROPERTY(Texture2D*, pTexture);
 	PROPERTY(RenderSpace, Space);
 
-	void SetShape(std::unique_ptr<geo::Shape> pNewShape);
+	void SetShape(std::unique_ptr<geo::Shape> pNewShape); //TODO: Modify to get a const ref and make the pointer 
 
 private:
 	PROPERTY(std::unique_ptr<geo::Shape>, pShape);

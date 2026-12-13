@@ -281,6 +281,7 @@ xcopy "$(SolutionDir)3rdParty\SDL2_mixer-2.0.4\lib\$(PlatformTarget)\*.dll" "$(O
     <ClInclude Include="ECS\include\View.h" />
     <ClInclude Include="Event.h" />
     <ClInclude Include="Factories.h" />
+    <ClInclude Include="Macros.h" />
     <ClInclude Include="MemberVars.h" />
     <ClInclude Include="Prefab.h" />
     <ClInclude Include="Reflection\include\Reflection.h" />

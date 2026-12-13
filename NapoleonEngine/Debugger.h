@@ -72,7 +72,7 @@ inline bool Debugger::TryGetConfig(std::string_view const& name, T& confValue) c
 {
 	if (!m_DebugConfig.contains(name))
 	{
-		LOG_WARNING("%s not found in debug config", name);
+		LOG_WARNING("%s not found in debug config", name.data());
 		return false;
 	}
 

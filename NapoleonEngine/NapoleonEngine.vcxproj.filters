@@ -226,6 +226,9 @@
     <ClInclude Include="3rdParty\imgui\backends\imgui_impl_sdl.h" />
     <ClInclude Include="3rdParty\imgui\backends\imgui_impl_opengl2.h" />
     <ClInclude Include="3rdParty\imgui\backends\imgui_impl_opengl3.h" />
+    <ClInclude Include="Macros.h">
+      <Filter>Core</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InputManager.cpp">

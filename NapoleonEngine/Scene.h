@@ -3,6 +3,7 @@
 #include "ComponentArray.h"
 #include "SystemManager.h"
 #include "Registry.h"
+#include "Macros.h"
 
 #include <memory>
 #include <unordered_set>
@@ -44,7 +45,7 @@ protected:
 	std::shared_ptr<GameObject> CreateGameObjectNoTransform();
 };
 
-class Scene : public BaseScene
+class Scene : public BaseScene //TODO: make final
 {
 public:
 	explicit Scene(const std::string& name);
@@ -101,6 +102,11 @@ template <ecs::SystemDerived T>
 T* const Scene::AddSystem()
 {
 	auto* const pNewSystem = m_pRegistry->RegisterSystem<T>();
+	if (!IS_VALID(pNewSystem))
+	{
+		return nullptr;
+	}
+
 	m_pSystems.push_back(pNewSystem);
 	return pNewSystem;
 }

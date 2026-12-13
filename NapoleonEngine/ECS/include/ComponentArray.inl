@@ -8,7 +8,7 @@ namespace ecs
 	{
 		auto pComponent = new T{};
 
-		if (m_EntityToIndex.find(entity) != m_EntityToIndex.end() && static_cast<Component*>(pComponent)->IsUnique())
+		if (m_EntityToIndex.size() > 0 && m_EntityToIndex.find(entity) != m_EntityToIndex.end() && static_cast<Component*>(pComponent)->IsUnique())
 		{
 			LOG_WARNING("Component  is unique and can't be added twice to Entity %d", entity);
 			delete pComponent;

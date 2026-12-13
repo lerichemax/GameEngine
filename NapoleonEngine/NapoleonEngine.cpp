@@ -102,8 +102,17 @@ void NapoleonEngine::Run()
 			
 			m_bQuit = !input.ProcessInput();
 			sceneManager.Update();
+
+			auto* pActiveScene = sceneManager.GetActiveScene();
+
+			if (!IS_VALID(pActiveScene)) 
+			{
+				LOG_WARNING("No active scene. Aborting engine run.");
+				m_bQuit = false;
+				break;
+			}
 			
-			m_pRenderer->Render(sceneManager.GetActiveScene()->m_pRegistry.get(), sceneManager.GetActiveScene()->GetBackgroundColor());
+			m_pRenderer->Render(pActiveScene->m_pRegistry.get(), pActiveScene->GetBackgroundColor());
 
 			m_pTimer->Sleep(); // caps FPS
 		}

@@ -21,7 +21,7 @@ public:
 	void LoadScene(std::string const& name);
 	void ReloadCurrentScene();
 	Scene* GetActiveScene() const;
-	
+
 private:
 	friend class Singleton<SceneManager>;
 	friend class NapoleonEngine;

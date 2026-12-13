@@ -221,7 +221,7 @@ SoundEffect* const ResourceManager::GetEffectById(ID id) const
 
 Font* const ResourceManager::LoadFont(const std::string& file, unsigned int size)
 {
-	std::string fullPath{ DATA_PATH + file };
+	std::string fullPath{ DATA_PATH + file }; //Change this. Data at engine level for fps counter or others. "RegisterFont" or RegisterResource" from project to add others
 	_TTF_Font* pFont = TTF_OpenFont(fullPath.c_str(), size);
 	if (pFont == nullptr)
 	{
