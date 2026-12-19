@@ -18,6 +18,7 @@ public:
 	static void Quit();
 	static NapoleonEngine* GetEngine();
 
+	//These should be global helpers
 	int GetWindowWidth() const;
 	int GetWindowHeight() const;
 

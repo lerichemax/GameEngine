@@ -57,6 +57,7 @@ NapoleonEngine::NapoleonEngine(unsigned int Width, unsigned int Height, std::str
 	}
 
 	TimerLocator::RegisterTimer(m_pTimer.get());
+	RendererLocator::RegisterRenderer(m_pRenderer.get());
 }
 
 void NapoleonEngine::Quit()

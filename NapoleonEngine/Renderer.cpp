@@ -16,6 +16,8 @@
 #include "Texture2D.h"
 #include "Camera.h"
 
+IRenderer* RendererLocator::m_pRendererService = nullptr;
+
 void SDLDestroyer::operator()(SDL_Window* pWindow) const
 {
 	SDL_DestroyWindow(pWindow);

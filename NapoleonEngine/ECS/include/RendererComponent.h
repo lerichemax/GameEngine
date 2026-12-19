@@ -20,7 +20,7 @@ public:
 
 	PROPERTY(uint8_t, Layer);
 
-	PROPERTY(Texture2D*, pTexture);
+	PROPERTY(Texture2D*, pTexture); //Should be a shared_ptr ?
 	PROPERTY(RenderSpace, Space);
 
 	void SetShape(std::unique_ptr<geo::Shape> pNewShape); //TODO: Modify to get a const ref and make the pointer 

@@ -4,7 +4,7 @@
 namespace ecs 
 {
 	template<ComponentDerived T>
-	T* const ComponentArray<T>::InsertData(Entity entity)
+	T* const ComponentArray<T>::InsertData(Entity entity) //TODO: look to pass init list into components
 	{
 		auto pComponent = new T{};
 
